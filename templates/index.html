@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>感想AI</title>
+</head>
+<body>
+    <h1>感想AI</h1>
+
+    <form method="POST">
+        <textarea name="user_input" rows="8" cols="50" placeholder="文章をここに入力してね！">{{ request.form.user_input or '' }}</textarea><br><br>
+
+        <label for="tone">感想レベル：</label>
+        <select name="tone">
+    <option value="praise" {% if tone == 'praise' %}selected{% endif %}>褒めちぎる</option>
+    <option value="normal" {% if tone == 'normal' %}selected{% endif %}>普通</option>
+    <option value="harsh" {% if tone == 'harsh' %}selected{% endif %}>辛口</option>
+  </select>
+        <br><br>
+
+        <input type="submit" value="送信">
+    </form>
+
+    {% if output %}
+        <h2>AIの感想と意見：</h2>
+        <p>{{ output }}</p>
+    {% endif %}
+</body>
+</html>
